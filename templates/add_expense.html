@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>My Expenses</h1>
+
+<h2>Add Expense</h2>
+<form method="POST">
+    <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+    <input type="text" name="category" placeholder="Category" required>
+    <input type="date" name="date" required>
+    <input type="text" name="note" placeholder="Note">
+    <button class="add-btn">Add</button>
+</form>
+
+<h2>Total Expense: ₹{{ total }}</h2>
+
+<h3>Category Summary</h3>
+<ul>
+    {% for cat, amt in summary %}
+        <li>{{ cat }} : ₹{{ amt }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Expense List</h2>
+<div class="table-wrapper">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Note</th>
+            <th>Action</th>
+        </tr>
+
+        {% for exp in expenses %}
+        <tr>
+            <td>{{ exp[0] }}</td>
+            <td>{{ exp[1] }}</td>
+            <td>{{ exp[2] }}</td>
+            <td>{{ exp[3] }}</td>
+            <td>{{ exp[4] }}</td>
+            <td>
+                <a href="/edit/{{ exp[0] }}">
+                    <button class="edit-btn">Edit</button>
+                </a>
+                <form action="/delete/{{ exp[0] }}" method="POST" style="display:inline;">
+                    <button class="delete-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>
